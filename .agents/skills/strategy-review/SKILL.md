@@ -22,7 +22,7 @@ Read ONLY shared anchor files (each council subagent reads its own mapped profil
 - `profile/wealth.md` (YAML financial snapshot + `## Monthly Snapshot History` time-series)
 - `profile/north-star.md` (charter & tie-breaking values for Main Agent mediation)
 - `profile/vitality.md` (hard P0 floor summary)
-- Existing active parent/target plans in `plans/YYYY/` and at most the last 2 weekly plans *(in Rebalance Mode, also read up to the last 7 auto-archived summaries in `logs/`)*
+- Existing active parent/target plans in `plans/YYYY/` and at most the last 2 weekly plans *(in Rebalance Mode, also read up to the last 7 auto-archived summaries in `logs/` / `logs/YYYY-MM/`)*
 - Lightweight scan of `projects/*/index.md` frontmatter (`status`, `weekly_quota_hours`, `monthly_budget_krw`, `capital_pool_krw`, `target_monthly_income_krw`) + `## Milestones` (**SSOT** — never wake `project-lead` here)
 
 If core Stage 1 profiles (`north-star`, `vitality`, `schedule-constraints`) are missing, instruct the user to run `/onboard-life` first.

@@ -19,8 +19,8 @@ Read ONLY:
 - Active monthly plan: `plans/YYYY/monthly/YYYY-MM.md` *(if missing, run standalone using `profile/` priorities with `parent_id: null` and offer `/strategy-review` afterward)*
 - `profile/schedule-constraints.md` (apply date-bounded fixed commitments & Google Calendar filtering rules — hide regular school lectures, include personal events + exams/assessments; read lecture list read-only only if explicitly planning exam scope)
 - `profile/vitality.md` (P0 floor only)
-- `## Next Actions` and `## Milestones` from `projects/*/index.md` ONLY for projects with `status: "active"` and `weekly_quota_hours > 0` *(never summon `project-lead` here; if an active project has no Next Actions or a completed milestone, add a 1-line note in `## Auto-Adjustment Log` suggesting `/project-manage`)*
-- At most 1 previous weekly plan (`plans/YYYY/weekly/YYYY-W<prev>.md`) and at most the last 7 daily check-in files from `logs/` (if present)
+- `## Next Actions` and `## Milestones` from `projects/*/index.md` ONLY for projects with `status: "active"` and (`weekly_quota_hours > 0` or a scheduled `next_quota_date` within/before this week) *(never summon `project-lead` here; if `next_quota_date` is reached/passed, automatically promote `weekly_quota_hours` to `next_weekly_quota_hours`, reset both `next_*` fields to `null`, and note the transition in `## Auto-Adjustment Log`; if an active project has no Next Actions or a completed milestone, add a 1-line note suggesting `/project-manage`)*
+- At most 1 previous weekly plan (`plans/YYYY/weekly/YYYY-W<prev>.md`) and at most the last 7 daily check-in files from `logs/` (including `logs/YYYY-MM/`) if present
 
 ### 2. Carry-Over Triage & Escalation Check
 

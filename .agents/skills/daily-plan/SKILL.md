@@ -14,7 +14,7 @@ Do **NOT** summon any council subagents or `project-lead` here. Read ONLY:
 - Previous day's Daily plan: `plans/YYYY/daily/YYYY-MM-<prev>.md` (checkmarks `[x]`/`[ ]`/`[-]` and `## Quick Notes / Ad-Hoc Changes`)
 - `profile/schedule-constraints.md` (date-bounded fixed commitments & calendar filtering rules)
 - `profile/vitality.md` (P0 survival floor only)
-- `## Next Actions` from active funded `projects/*/index.md` (`status: "active"`, `weekly_quota_hours > 0`)
+- `## Next Actions` from active funded `projects/*/index.md` (`status: "active"`, `weekly_quota_hours > 0`, or `today >= next_quota_date` — if `next_quota_date` is reached, auto-promote `weekly_quota_hours` to `next_weekly_quota_hours`, reset both `next_*` fields to `null`, and log 1 line in `## Auto-Adjustment Log`)
 - Google Calendar (`gcalendar readonly events --start YYYY-MM-DDT00:00:00+09:00 --end <next-day>T00:00:00+09:00 --max 50 --json`): personal `primary` events + school calendar **exams/assessments only** (hide regular lectures by default while preserving original calendar untouched).
 
 ## Modes
@@ -24,7 +24,7 @@ Do **NOT** summon any council subagents or `project-lead` here. Read ONLY:
 1. **Ingest Yesterday's Checkmarks & Notes (Graceful Absence Recovery)**:
    - Inspect yesterday's daily plan (`[x]` done, `[ ]` incomplete, `[-]` skipped) and `## Quick Notes / Ad-Hoc Changes`.
    - If multiple days were missed, **never scold** — cleanly reset to today and triage only still-relevant items.
-   - Auto-archive a concise summary of yesterday's completed/deferred items to `logs/YYYY-MM-<prev>-checkin.md` matching `templates/logs/daily-checkin.md` (no chat check-in required).
+   - Auto-archive a concise summary of yesterday's completed/deferred items to `logs/YYYY-MM/YYYY-MM-<prev>-checkin.md` matching `templates/logs/daily-checkin.md` (no chat check-in required; keep monthly log folders tidy).
 2. **Deduct Ahead-of-Schedule Weekly Items**:
    - Inspect `## Upcoming Tasks (Check Ahead)` in the active Weekly plan. Any item checked `[x]` early is deducted from today's/this week's remaining workload and noted in `## Auto-Adjustment Log`.
 3. **Build Today's Timetable (`≤ 100%` Capacity + ~20% Buffer)**:
