@@ -15,7 +15,7 @@ Do **NOT** summon any council subagents or `project-lead` here. Read ONLY:
 - `profile/schedule-constraints.md` (date-bounded fixed commitments & calendar filtering rules)
 - `profile/vitality.md` (P0 survival floor only)
 - `## Next Actions` from active funded `projects/*/index.md` (`status: "active"`, `weekly_quota_hours > 0`)
-- Google Calendar (`gcalendar readonly events`): personal `primary` events + school calendar **exams/assessments only** (hide regular lectures by default while preserving original calendar untouched).
+- Google Calendar (`gcalendar readonly events --start YYYY-MM-DDT00:00:00+09:00 --end <next-day>T00:00:00+09:00 --max 50 --json`): personal `primary` events + school calendar **exams/assessments only** (hide regular lectures by default while preserving original calendar untouched).
 
 ## Modes
 
@@ -36,6 +36,10 @@ Do **NOT** summon any council subagents or `project-lead` here. Read ONLY:
 4. **Write Today's Daily Plan & Roll Forward Weekly Plan**:
    - Write `plans/YYYY/daily/YYYY-MM-DD.md` matching `templates/plans/daily.md` (using the exact `| Time | Priority | Task / Block | Status |` table with `[ ]` so `dashboard/` renders clickable checkboxes immediately).
    - Update `plans/YYYY/weekly/YYYY-Www.md` (rolling update: sync `## Auto-Adjustment Log`, remove/check completed items in `## Upcoming Tasks (Check Ahead)`, adjust remaining days' blocks, and update `progress` & `needs_approval`).
+5. **Sync Actionable Blocks to Google Calendar (Mobile View & Push Alerts — Option A)**:
+   - Read existing events for `YYYY-MM-DD` via `gcalendar readonly events --start YYYY-MM-DDT00:00:00+09:00 --end <next-day>T00:00:00+09:00 --max 50 --json`.
+   - Push **4–6 high-signal actionable blocks** (P1 focus blocks, P2 project blocks, P0 workout & sleep-prep alert) to `primary` using `gcalendar mutate create --cal primary --send-updates none` with the strict `[LP][P#]` summary prefix and color coding (`P0`: `--color 10` green, `P1`: `--color 9` blue, `P2`: `--color 5` yellow).
+   - **Zero-Clutter & Safety Rules**: Skip meals, buffers, transitions, and existing personal/school appointments; skip any `[LP]` block already present with matching summary & time; NEVER add attendees, NEVER modify/delete non-`[LP]` personal events, and NEVER touch external read-only school calendars. *(If `gcalendar` fails or is unavailable, log a 1-line note in `## Auto-Adjustment Log` and continue without failing the daily plan.)*
 
 ### Mode B: Live Mid-Day Reschedule & Ad-Hoc Exception
 

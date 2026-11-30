@@ -4,8 +4,10 @@ This directory reserves the adapter seam for external tools so Life Planner's Ma
 
 ## Active Integrations
 
-- **Google Calendar (`gcalendar` plugin)**: Read-only ingestion of personal appointments and filtered exams/assessments (preserving external school calendars untouched; routine lectures hidden by default).
-- **Local Web Dashboard (`dashboard/`)**: Zero-dependency `127.0.0.1` web console reading and writing `plans/YYYY/`, `profile/wealth.md`, and `projects/*/index.md` directly (100% compatible with Obsidian).
+- **Google Calendar (`gcalendar` plugin)**:
+  - **Inbound (Read-Only)**: Personal appointments + filtered exams/assessments (preserving external school calendars untouched; routine lectures hidden by default).
+  - **Outbound (Option A Mobile Alerts)**: `/daily-plan` pushes 4–6 high-signal `[LP][P#]` blocks/day to `primary` (`--send-updates none`, color-coded, idempotent) for native mobile calendar widgets & push notifications without touching personal events.
+- **Local Web Dashboard (`dashboard/`)**: Zero-dependency `127.0.0.1` web console reading and writing `plans/YYYY/`, `profile/wealth.md`, and `projects/*/index.md` directly (100% compatible with Obsidian). *(Future Option B upgrade: mobile web/PWA check-off feedback loop for completed/incomplete/short-on-time tracking.)*
 
 ## Future Optional Adapters
 
