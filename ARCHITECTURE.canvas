@@ -8,7 +8,7 @@
 		{"id":"node-main","type":"file","file":"AGENTS.md","x":0,"y":140,"width":250,"height":140,"color":"5"},
 		{"id":"node-auto","type":"text","text":"### Cron Automations\n- 매일 06:00 데일리+주간 롤링 재편성\n- 일 20:30 다음 주 자동 초안\n- 매월 28일 20:00 월간 전략·재산 결재 초안","x":0,"y":320,"width":250,"height":150,"color":"4"},
 		{"id":"node-dashboard","type":"file","file":"dashboard/README.md","x":760,"y":570,"width":320,"height":135,"color":"4"},
-		{"id":"node-gcal","type":"text","text":"### Google Calendar (Option A)\n- 읽기: 개인 일정 + 학교 시험만 필터\n- 쓰기: 매일 06:00 `[LP][P#]` 핵심 블록 푸시 (모바일 위젯·푸시 알림)","x":760,"y":730,"width":320,"height":105,"color":"5"},
+		{"id":"node-gcal","type":"text","text":"### Google Calendar (Option A)\n- 읽기: 개인 일정 + 학교 시험만 필터\n- 쓰기: 매일 06:00 `[LP] 오늘 Top 3` 종일 카드 1건 푸시 (시간표 강제 없음)","x":760,"y":730,"width":320,"height":105,"color":"5"},
 		{"id":"node-strategy","type":"file","file":".agents/skills/strategy-review/SKILL.md","x":365,"y":20,"width":270,"height":85,"color":"1"},
 		{"id":"node-weekly","type":"file","file":".agents/skills/weekly-plan/SKILL.md","x":365,"y":130,"width":270,"height":85,"color":"4"},
 		{"id":"node-daily","type":"file","file":".agents/skills/daily-plan/SKILL.md","x":365,"y":240,"width":270,"height":85,"color":"4"},

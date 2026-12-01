@@ -172,7 +172,7 @@ function parseDailyPlan(dateStr) {
   let inTimetable = false;
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
-    if (/^##\s+(Concrete Time-Blocked Timetable|Time Blocks)/i.test(line)) {
+    if (/^##\s+(Today's Top 3|Concrete Time-Blocked Timetable|Time Blocks)/i.test(line)) {
       inTimetable = true;
       continue;
     }
@@ -182,7 +182,7 @@ function parseDailyPlan(dateStr) {
     }
     if (!inTimetable || !line.trim().startsWith('|')) continue;
     const cells = line.split('|').slice(1, -1).map(c => c.trim());
-    if (cells.length < 3 || /^:?-+:?$/.test(cells[0]) || /^time$/i.test(cells[0])) continue;
+    if (cells.length < 3 || /^:?-+:?$/.test(cells[0]) || /^(time|slot)$/i.test(cells[0])) continue;
 
     if (cells.length >= 4) {
       const statusRaw = cells[3];

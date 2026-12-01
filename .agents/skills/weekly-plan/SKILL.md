@@ -32,11 +32,11 @@ Read ONLY:
   - User explicitly requested changing Monthly/Quarterly/Yearly goals?
 - If any trigger fires, set `needs_approval: true`, write the exact shortfall/trigger in `## Auto-Adjustment Log`, and prompt for `/strategy-review` (**Rebalance Mode**).
 
-### 3. Write Weekly Plan With Dashboard-Ready Check-Ahead List
+### 3. Write Weekly Checklist Plan (Weekly Pool First — No Rigid Daily Timetables)
 
 Follow **Priority-Driven Zero-Sum Allocation (Hard 100% Cap)**:
-1. Lock **P0** first (date-bounded fixed commitments + personal/exam calendar blocks + survival sleep floor + ~20% daily buffer).
-2. Allocate remaining weekly hours strictly in **Priority Stack order (`P1 → P2 → ... → PN`)** into day-level blocks (`≤ 100%`). Auto-defer `P2–PN` overflow transparently; never silently drop `P1`.
-3. Populate `## Upcoming Tasks (Check Ahead)` with concise `- [ ] [Day MM/DD] [P#] ...` lines so the user can check off ahead-of-schedule tasks directly in `dashboard/` or Obsidian.
+1. Lock **P0** first (genuine fixed appointments/exams + survival sleep/workout floor + ~20% buffer).
+2. Allocate remaining weekly capacity strictly in **Priority Stack order (`P1 → P2 → ... → PN`)** as a **concrete Weekly Task Pool** (`≤ 100%`) rather than rigid hour-by-hour daily schedules. Auto-defer `P2–PN` overflow transparently; never silently drop `P1`.
+3. Populate `## Upcoming Tasks (Check Ahead)` with concise `- [ ] [주간/권장요일] [P#] ...` lines so the user can pick and check off tasks in any order directly in `dashboard/` or Obsidian, and `/daily-plan` can draw Today's Top 3 from this pool.
 
 Write `plans/YYYY/weekly/YYYY-Www.md` matching `templates/plans/weekly.md` with valid YAML frontmatter (`id`, `parent_id`, `consecutive_miss_weeks`, `floors_ok`, `needs_approval`).

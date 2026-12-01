@@ -67,7 +67,7 @@ flowchart LR
     S_WEEK -.->|"에이전트 미호출 직접 연동"| D_PLAN & D_PROJ & D_LOGS
     S_DAY -.->|"체크·메모 읽기 → 재편성 & 아카이브"| D_PLAN & D_LOGS
     S_DAY & S_WEEK -.->|"강의 숨김 / 시험만 필터"| GCAL
-    S_DAY ==>|"[LP] 핵심 블록 푸시 (모바일 알림)"| GCAL
+    S_DAY ==>|"[LP] 오늘 Top 3 종일 카드 푸시"| GCAL
 
     UI <==>|"체크·메모·재산스냅샷·프로젝트 직접 동기화"| D_PLAN & D_PROF & D_PROJ
     S_ONB -.-> D_PROF
@@ -87,7 +87,7 @@ flowchart LR
 ### 2. Autonomous Daily/Weekly Loop & Approval Boundary
 - **Daily & Weekly (Automated, 0 Subagent Calls)**:
   - User interacts via `dashboard/` (`localhost`) to toggle `[x]` completed, `[-]` skipped, ahead-of-schedule weekly checkmarks, and one-line exception notes — writing directly to `plans/YYYY/*.md` (zero duplicate DB, 100% Obsidian-compatible).
-  - At **06:00 Asia/Seoul** (or Catch-up when PC wakes), Antigravity reads yesterday's checkmarks, ahead-of-schedule deductions, exception notes, and Google Calendar, auto-archives `logs/`, generates today's daily timetable, rolls forward the active weekly plan, and pushes 4–6 high-signal `[LP][P#]` blocks to Google Calendar for mobile widgets & push alerts (Option A).
+  - At **06:00 Asia/Seoul** (or Catch-up when PC wakes), Antigravity reads yesterday's checkmarks, weekly pool checkmarks, exception notes, and Google Calendar, auto-archives `logs/YYYY-MM/`, picks **Today's Top 3** (no rigid hourly timetables — exact times only for fixed appointments/exams), rolls forward the active weekly checklist, and pushes **1 clean All-Day `[LP] 오늘 Top 3` card** to Google Calendar for mobile viewing (Option A).
 - **Auto-Defer vs. P1 Approval Boundary**:
   - `P2–PN` overflow auto-defers transparently (2–3 lines in `## Auto-Adjustment Log`).
   - `P1` (`[핵심]`) shortfall NEVER silently drops: sets `needs_approval: true` and raises a red Approval Banner in `dashboard/` for user decision (`/strategy-review` Rebalance Mode).

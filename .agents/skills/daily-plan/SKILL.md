@@ -1,11 +1,11 @@
 ---
 name: daily-plan
-description: Tactical Auto-Replanner for daily time-blocked schedules and rolling weekly updates (06:00 automated or catch-up). Reads dashboard checkmarks, ahead-of-schedule weekly checkmarks, exception notes, and Google Calendar; auto-archives logs; enforces ≤100% cap with P2-PN auto-defer and P1 approval banner. Runs with 0 subagent calls.
+description: Tactical Auto-Replanner for lightweight daily Top 3 picks and rolling weekly checklist updates (06:00 automated or catch-up). Reads dashboard checkmarks, weekly pool checkmarks, exception notes, and Google Calendar; auto-archives logs; avoids rigid hourly timetables while enforcing ≤100% weekly cap with P2-PN auto-defer and P1 approval banner. Runs with 0 subagent calls.
 ---
 
-# Daily Plan (Tactical Auto-Replanner & Ad-Hoc Reschedule)
+# Daily Plan (Lightweight Today's Top 3 & Rolling Weekly Sync)
 
-Run ultra-lightweight daily & rolling weekly scheduling with **0 subagent calls**. No mandatory evening check-in conversation — the user checks boxes in `dashboard/` (or Obsidian) and only messages for unexpected mid-day changes or exceptions.
+Run ultra-lightweight daily Top 3 selection & rolling weekly checklist sync with **0 subagent calls**. Respect user autonomy — **never generate rigid hour-by-hour timetables** for flexible tasks; list exact times ONLY for genuine fixed commitments (exams, personal appointments). No mandatory evening check-in conversation — the user checks boxes in `dashboard/` (or Obsidian) and only messages for unexpected changes.
 
 ## Speed & Isolation Rule
 
@@ -27,19 +27,19 @@ Do **NOT** summon any council subagents or `project-lead` here. Read ONLY:
    - Auto-archive a concise summary of yesterday's completed/deferred items to `logs/YYYY-MM/YYYY-MM-<prev>-checkin.md` matching `templates/logs/daily-checkin.md` (no chat check-in required; keep monthly log folders tidy).
 2. **Deduct Ahead-of-Schedule Weekly Items**:
    - Inspect `## Upcoming Tasks (Check Ahead)` in the active Weekly plan. Any item checked `[x]` early is deducted from today's/this week's remaining workload and noted in `## Auto-Adjustment Log`.
-3. **Build Today's Timetable (`≤ 100%` Capacity + ~20% Buffer)**:
-   - Lock **P0** first (date-bounded fixed commitments, personal calendar appointments, exam blocks, survival sleep floor, and ~20% buffer `buffer_ratio: 0.20`).
-   - Fill remaining time strictly in **Priority Stack order (`P1 → P2 → ... → PN`)** with carried-over items + scheduled tasks. Tag must-not-miss tasks with `[핵심]`.
+3. **Pick Today's Top 3 (`≤ 100%` Realistic Load + ~20% Buffer — No Rigid Timetable)**:
+   - List **genuine fixed commitments** (`고정 HH:MM` — exams, personal calendar appointments) and P0 survival floors (sleep 7h+, workout count) first.
+   - Select **2–3 flexible tasks (`자유`)** (plus at most 1 optional `여유 시` item) strictly in **Priority Stack order (`P1 → P2 → ... → PN`)** from the active weekly pool so the user can do them in any order/time they prefer. Tag must-not-miss tasks with `[핵심]`.
    - **Auto-Deferral vs. P1 Approval Boundary**:
-     - If total work exceeds 100% capacity, automatically defer **`P2–PN`** items bottom-up into `## Deferred / Overflow` and log a crisp 2–3 line explanation in `## Auto-Adjustment Log`.
-     - If **`P1` (`[핵심]`)** items physically cannot fit into today/this week without breaking P0 floors, **NEVER silently drop `P1`**: schedule the safest `P0 + P1` subset, set `needs_approval: true` in YAML frontmatter (on both Daily and Weekly plans), and write a clear **Approval Request** in `## Auto-Adjustment Log` listing the exact hour shortfall and 2–3 concrete drop/defer options.
-4. **Write Today's Daily Plan & Roll Forward Weekly Plan**:
-   - Write `plans/YYYY/daily/YYYY-MM-DD.md` matching `templates/plans/daily.md` (using the exact `| Time | Priority | Task / Block | Status |` table with `[ ]` so `dashboard/` renders clickable checkboxes immediately).
-   - Update `plans/YYYY/weekly/YYYY-Www.md` (rolling update: sync `## Auto-Adjustment Log`, remove/check completed items in `## Upcoming Tasks (Check Ahead)`, adjust remaining days' blocks, and update `progress` & `needs_approval`).
-5. **Sync Actionable Blocks to Google Calendar (Mobile View & Push Alerts — Option A)**:
+     - If weekly workload exceeds 100% capacity, automatically defer **`P2–PN`** items bottom-up into `## Deferred / Overflow` and log a crisp 2–3 line explanation in `## Auto-Adjustment Log`.
+     - If **`P1` (`[핵심]`)** items physically cannot fit into this week without breaking P0 floors, **NEVER silently drop `P1`**: schedule the safest `P0 + P1` subset, set `needs_approval: true` in YAML frontmatter (on both Daily and Weekly plans), and write a clear **Approval Request** in `## Auto-Adjustment Log` listing the exact shortfall and 2–3 concrete drop/defer options.
+4. **Write Today's Daily Pick & Roll Forward Weekly Checklist**:
+   - Write `plans/YYYY/daily/YYYY-MM-DD.md` matching `templates/plans/daily.md` (`## Today's Top 3 (Flexible — No Rigid Timetable)` with `| Slot | Priority | Task | Status |` and `[ ]` so `dashboard/` renders clickable checkboxes immediately).
+   - Update `plans/YYYY/weekly/YYYY-Www.md` (rolling update: sync `## Auto-Adjustment Log`, check off completed items in `## Upcoming Tasks (Check Ahead)`, and update `progress` & `needs_approval`).
+5. **Sync Single All-Day Top 3 Card to Google Calendar (Mobile View — Option A)**:
    - Read existing events for `YYYY-MM-DD` via `gcalendar readonly events --start YYYY-MM-DDT00:00:00+09:00 --end <next-day>T00:00:00+09:00 --max 50 --json`.
-   - Push **4–6 high-signal actionable blocks** (P1 focus blocks, P2 project blocks, P0 workout & sleep-prep alert) to `primary` using `gcalendar mutate create --cal primary --send-updates none` with the strict `[LP][P#]` summary prefix and color coding (`P0`: `--color 10` green, `P1`: `--color 9` blue, `P2`: `--color 5` yellow).
-   - **Zero-Clutter & Safety Rules**: Skip meals, buffers, transitions, and existing personal/school appointments; skip any `[LP]` block already present with matching summary & time; NEVER add attendees, NEVER modify/delete non-`[LP]` personal events, and NEVER touch external read-only school calendars. *(If `gcalendar` fails or is unavailable, log a 1-line note in `## Auto-Adjustment Log` and continue without failing the daily plan.)*
+   - Push **ONLY 1 All-Day summary card** (`--cal primary --all-day --start YYYY-MM-DD --end <next-day> --transparency transparent --color 9 --send-updates none`) with summary `[LP] 오늘 Top 3: <item1> · <item2> · <item3>` and full Top 3 details in `--description`.
+   - **Zero-Clutter & Safety Rules**: NEVER push rigid hourly blocks or multiple daily alarms; skip if an identical `[LP]` all-day card already exists for `YYYY-MM-DD`; NEVER add attendees, NEVER modify/delete non-`[LP]` personal events, and NEVER touch external read-only school calendars. *(If `gcalendar` fails or is unavailable, log a 1-line note in `## Auto-Adjustment Log` and continue.)*
 
 ### Mode B: Live Mid-Day Reschedule & Ad-Hoc Exception
 

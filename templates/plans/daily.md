@@ -15,29 +15,28 @@ buffer_ratio: 0.20
 updated_at: "YYYY-MM-DD"
 ---
 
-# YYYY-MM-DD Daily Plan
+# YYYY-MM-DD Daily Pick (주간 할 일 + 오늘의 Top 3)
 
 ## Auto-Adjustment Log
 
 - *(Automatic carry-overs, ahead-of-schedule deductions, or P2–PN deferrals from 06:00 auto-replan. If `needs_approval: true`, state the exact P1 capacity shortfall and options here.)*
 
-## Concrete Time-Blocked Timetable (≤ 100% Capacity, ~20% Buffer)
+## Today's Top 3 (Flexible — No Rigid Timetable)
 
-> Ordered by active Priority Stack (`P0` fixed obligations + survival floor + ~20% buffer first, then `P1 → PN`). Status markers synced with `dashboard/`: `[ ]` pending, `[x]` completed, `[-]` skipped. Tag must-not-miss tasks with `[핵심]`.
+> 시간표 없이 **진짜 고정 일정(약속·시험)**만 시간을 적고, 오늘 끝낼 **Top 3(2–3개 + 선택 1개)**는 편한 시간에 자유롭게 실행합니다. Status synced with `dashboard/`: `[ ]` pending, `[x]` completed, `[-]` skipped. Tag must-not-miss tasks with `[핵심]`.
 
-| Time | Priority | Task / Block | Status |
+| Slot | Priority | Task | Status |
 | :--- | :---: | :--- | :---: |
-| 07:00–08:00 | P0 | Morning routine / Fixed commitment | [ ] |
-| 08:30–11:30 | P1 | **[핵심]** Primary focus block | [ ] |
-| 12:00–13:00 | P0 | Lunch & break (Buffer) | [ ] |
-| 13:30–16:30 | P1/P2 | Scheduled focus / fixed commitment | [ ] |
-| 17:00–18:30 | P0 | Buffer / Overflow / Rest (~20%) | [ ] |
-| 19:00–21:00 | P2/P3 | Secondary priority block | [ ] |
-| 23:30–07:00 | P0 | Sleep (Non-negotiable) | [ ] |
+| 고정 HH:MM | P0 | Genuine fixed commitment / exam / appointment *(omit if none)* | [ ] |
+| 자유 | P1 | **[핵심]** Top 1 priority task from this week's pool | [ ] |
+| 자유 | P1 | Top 2 priority task | [ ] |
+| 자유 | P0/P2 | Top 3 task (e.g., workout / project micro-action) | [ ] |
+| 여유 시 | P2 | *(Optional bonus item)* | [ ] |
+| P0 하한 | P0 | 수면 7h+ 확보 | [ ] |
 
-## Deferred / Overflow (Outside Today's 100% Cap)
+## Deferred / Overflow (Left in Weekly Pool)
 
-- *(Lower-priority P2–PN tasks automatically deferred to stay ≤ 100%)*
+- *(Remaining weekly items staying in `plans/YYYY/weekly/YYYY-Www.md` for later this week)*
 
 ## Quick Notes / Ad-Hoc Changes
 
